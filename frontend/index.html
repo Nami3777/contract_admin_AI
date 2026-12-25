@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MTO Contract 2020-4091 — Reconciliation Portfolio</title>
+    <title>Contract Admin AI — Reconciliation Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='white'>CA</text></svg>">
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -457,6 +458,41 @@
         .chip-miss  { background: rgba(150,150,150,0.12); color: #666666; }
         .chip-time  { background: rgba(0,0,0,0.05); color: #555555; }
 
+        /* REPO GUIDE */
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .repo-card {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            color: #000000;
+            text-decoration: none;
+            display: block;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .repo-card h3 {
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+
+        .repo-card p {
+            color: #555555;
+            font-size: 0.9em;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
         /* AUTHOR SECTION */
         .author-section {
             display: grid;
@@ -522,13 +558,14 @@
     <!-- HEADER -->
     <header>
         <div class="header-content">
-            <div class="logo">RECONCILIATION PORTFOLIO</div>
+            <div class="logo">CONTRACT ADMIN AI</div>
             <nav class="header-nav">
                 <a href="#problem">Problem</a>
-                <a href="#metrics">Metrics</a>
+                <a href="#metrics">Results</a>
                 <a href="#pipeline">Pipeline</a>
                 <a href="#demo" style="color:#ffffff; font-weight:700;">Demo</a>
                 <a href="#data">Examples</a>
+                <a href="#repo">Repo</a>
             </nav>
         </div>
     </header>
@@ -539,26 +576,21 @@
             <div class="section-title">Project Context</div>
             <div class="problem-grid">
                 <div class="problem-card">
-                    <h3>The Challenge</h3>
-                    <p>Construction contract administrators spend <strong>15-20 hours per week</strong> manually comparing contractor daily work reports against inspector records. For a typical highway project with 50+ change orders, this translates to:</p>
-                    <ul style="margin: 16px 0 16px 20px; color: #333333;">
-                        <li><strong>400+ hours of manual verification</strong> per project</li>
-                        <li><strong>5-7% error rate</strong> in variance detection (missed discrepancies)</li>
-                        <li><strong>Payment delays</strong> waiting for reconciliation completion</li>
-                        <li><strong>Audit compliance risks</strong> from incomplete documentation</li>
-                    </ul>
-                    <p>Ontario MTO requires <strong>±5% variance threshold enforcement</strong> and <strong>complete audit trails</strong> for all Time & Materials claims. Current manual processes struggle to meet these standards consistently.</p>
+                    <h3>Why I built this</h3>
+                    <p>I built Contract Admin AI after seeing contract administrators reconcile contractor Daily Work Reports against inspector records by hand. The expensive part was delayed verification: quantities lived in PDFs, comparison happened in spreadsheets, and discrepancies often surfaced weeks after the crew had moved on.</p>
+                    <p>The product goal is operational, not decorative: turn messy records into structured data, run deterministic checks, put exceptions in a review queue, and keep a human decision on payment-sensitive items.</p>
+                    <p>Ontario MTO Time &amp; Materials work is the source case. The same loop transfers to procurement, manufacturing, and other operations workflows where records, evidence, and decisions are scattered.</p>
                 </div>
                 <div class="problem-card">
-                    <h3>The Solution</h3>
-                    <p>This pipeline reduces reconciliation time from <strong>20 minutes per DWR pair → 5 seconds</strong>, with:</p>
+                    <h3>What the system does</h3>
+                    <p>The current prototype follows one rule: <strong>AI extracts. Python calculates. Humans review exceptions.</strong></p>
                     <ul style="margin: 16px 0 16px 20px; color: #333333;">
-                        <li>✓ 98.5% extraction accuracy (Pydantic validation)</li>
-                        <li>✓ 100% deterministic variance calculation</li>
-                        <li>✓ Complete audit trail (SQLite with timestamps)</li>
-                        <li>✓ Zero false positives (all FLAGS manually verified)</li>
+                        <li>PyMuPDF turns each PDF into text</li>
+                        <li>Claude Haiku extracts a Pydantic-validated DWR record</li>
+                        <li>Python applies a ±5% variance rule and MATCH / FLAG / NEW / MISSING labels</li>
+                        <li>Flagged, new, and missing items stay in a human review queue</li>
                     </ul>
-                    <p>An automated reconciliation engine leveraging LLM orchestration (Llama 3.2) and Pydantic V2 validation to standardize disparate data sources, with deterministic Python logic for financial calculations to ensure trustworthy, reproducible results.</p>
+                    <p>This public demo does not store uploaded PDFs or persist an audit database. Review decisions are shown in the report; they are not written to SQLite.</p>
                 </div>
             </div>
         </div>
@@ -567,27 +599,27 @@
     <!-- EXECUTIVE SUMMARY -->
     <section id="metrics">
         <div class="container">
-            <div class="section-title">Executive Summary</div>
+            <div class="section-title">Fixture Results</div>
             <div class="summary-cards">
                 <div class="summary-card">
                     <div class="card-label">Total Line Items</div>
                     <div class="card-value">22</div>
-                    <div class="card-detail">Processed across 3 Change Orders</div>
+                    <div class="card-detail">From 3 demo DWR pairs: CO-21, CO-56, CO-99</div>
                 </div>
                 <div class="summary-card">
-                    <div class="card-label">Reconciliation Rate</div>
-                    <div class="card-value">82%</div>
-                    <div class="card-detail">Automated match or validation</div>
+                    <div class="card-label">Matches</div>
+                    <div class="card-value">17</div>
+                    <div class="card-detail">17 / 22 items within the ±5% rule</div>
                 </div>
                 <div class="summary-card">
-                    <div class="card-label">Flagged Variances</div>
-                    <div class="card-value">4</div>
-                    <div class="card-detail">Requiring manual audit review</div>
+                    <div class="card-label">Review Queue</div>
+                    <div class="card-value">5</div>
+                    <div class="card-detail">3 FLAG + 2 NEW items on synthetic CO-99</div>
                 </div>
                 <div class="summary-card">
-                    <div class="card-label">Compliance Status</div>
-                    <div class="card-value">PASS</div>
-                    <div class="card-detail">MTO Regulatory Standards Met</div>
+                    <div class="card-label">Review Status</div>
+                    <div class="card-value">HOLD</div>
+                    <div class="card-detail">CO-99 needs human review before closeout</div>
                 </div>
             </div>
         </div>
@@ -598,9 +630,9 @@
         <div class="container">
             <div class="white-card narrative-container">
                 <h2 class="narrative-title">Project Narrative</h2>
-                <p class="narrative-text">This reconciliation project addresses a critical challenge in construction contract administration: ensuring accurate alignment between contractor daily work reports (DWRs) and contract administrator (CA) records. The Ministry of Transportation requires precise documentation of labor hours, equipment usage, and material quantities to maintain compliance with regulatory standards and cost control objectives.</p>
-                <p class="narrative-text">The automated reconciliation pipeline processes multiple DWR pairs, standardizes data using Pydantic V2 validation, and applies variance analysis with a ±5% threshold. Items exceeding this threshold are flagged for manual review, ensuring that only legitimate variances are recorded and that cost control measures remain effective throughout the project lifecycle.</p>
-                <p class="narrative-text"><strong>Key Design Principle:</strong> AI extracts the data (Layer 2), but Python does the math (Layer 3). Financial reconciliation requires trustworthy, reproducible calculations—variance analysis is 100% deterministic, not AI-driven, ensuring the same inputs always produce the same outputs for audit compliance.</p>
+                <p class="narrative-text">Contract administrators need a review-ready comparison of contractor and inspector Daily Work Reports, especially on change-order work where payment depends on quantity agreement. The useful output is a structured exception list: what matched, what exceeded ±5%, and what appeared on only one report.</p>
+                <p class="narrative-text">I kept extraction and calculation separate on purpose. A language model can read inconsistent PDF text and fill a schema. Variance math has to be reproducible, so Python owns the comparison. Ambiguous or payment-sensitive items stay with a person.</p>
+                <p class="narrative-text"><strong>Key design principle:</strong> AI extracts the data, Python does the math, and humans approve risky exceptions. The same inputs produce the same MATCH / FLAG / NEW / MISSING labels.</p>
             </div>
         </div>
     </section>
@@ -612,11 +644,11 @@
             <div class="mermaid-container">
                 <div class="mermaid">
                     graph LR
-                        A["CA Report<br/>DWR-007"] -->|PDF Extraction| B["Data Standardization<br/>Pydantic V2"]
-                        C["Contractor Report<br/>DWR-009"] -->|PDF Extraction| B
-                        B -->|LLM Orchestration| D["Variance Analysis<br/>Claude AI"]
-                        D -->|Threshold Check| E["Compliance Flagging<br/>±5% Variance"]
-                        E -->|Final Output| F["Reconciliation Report<br/>CO-99"]
+                        A["CA DWR PDF"] -->|PyMuPDF text| B["Claude extraction<br/>Pydantic V2 schema"]
+                        C["Contractor DWR PDF"] -->|PyMuPDF text| B
+                        B -->|Structured records| D["Python reconciliation<br/>±5% variance rule"]
+                        D -->|MATCH / FLAG / NEW / MISSING| E["Exception queue<br/>Human review"]
+                        E -->|Review-ready output| F["Reconciliation report"]
                 </div>
             </div>
         </div>
@@ -671,7 +703,7 @@
                         <path d="M8 8H16M8 12H16M8 16H12" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                     <h3>PDF Processing</h3>
-                    <p>Docling + PyMuPDF fallback for extracting multi-column DWR layouts. Preserves table structures from complex MTO-standard PDF reports with encoding resilience (UTF-8, Windows-1252).</p>
+                    <p>PyMuPDF extracts plain text page by page. Docling was tested for table structure and then dropped; the current pipeline uses PyMuPDF only.</p>
                 </div>
                 <div class="tech-card">
                     <svg class="tech-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -680,7 +712,7 @@
                         <rect x="2" y="16" width="20" height="4" rx="1" fill="#000000"/>
                     </svg>
                     <h3>LLM Orchestration</h3>
-                    <p>Claude AI (Anthropic API) for structured data extraction via tool use. Pydantic V2 schema enforced at the API boundary. 3-attempt retry with validation feedback for robustness.</p>
+                    <p>Claude Haiku extracts structured DWR fields through tool use. An earlier local prototype used Ollama and Llama 3.2; the current API path uses Claude.</p>
                 </div>
                 <div class="tech-card">
                     <svg class="tech-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -688,15 +720,15 @@
                         <path d="M12 6V12L16 14" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                     <h3>Data Validation</h3>
-                    <p>Pydantic V2 enforces type safety, range checks (0-24 hrs/day), and business rule validation. Cross-field validation ensures totals match (number × hours_each = total_man_hours).</p>
+                    <p>Pydantic V2 checks types and ranges such as hours between 0 and 24. Schema validation rejects unusable extraction output before reconciliation.</p>
                 </div>
                 <div class="tech-card">
                     <svg class="tech-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect x="4" y="14" width="16" height="6" rx="1" fill="#eeeeee" stroke="#000000" stroke-width="2"/>
                         <rect x="4" y="4" width="16" height="6" rx="1" fill="#000000"/>
                     </svg>
-                    <h3>Storage</h3>
-                    <p>SQLite with ACID compliance and parameterized queries (SQL injection prevention). Complete audit trails: timestamps, source PDF filenames, model versions, and human review decisions.</p>
+                    <h3>Review output</h3>
+                    <p>The API returns a structured JSON report with status labels, raw values, and variance. There is no persistent audit database in the current version; uploaded PDFs are deleted after each request.</p>
                 </div>
             </div>
         </div>
@@ -708,18 +740,19 @@
             <div class="section-title">Reconciliation Workspace</div>
             <div class="table-container">
                 <div class="section-tabs">
-                    <button class="tab-btn active" onclick="showTab('co99')">CO-99 (Synthetic Test)</button>
-                    <button class="tab-btn" onclick="showTab('co21')">CO-21</button>
-                    <button class="tab-btn" onclick="showTab('co56')">CO-56</button>
+                    <button class="tab-btn active" onclick="showTab('co99', this)">CO-99 (Synthetic Test)</button>
+                    <button class="tab-btn" onclick="showTab('co21', this)">CO-21</button>
+                    <button class="tab-btn" onclick="showTab('co56', this)">CO-56</button>
                 </div>
                 
                 <!-- CO-99 Synthetic Test Explanation -->
                 <div id="co99-note" style="background: #ffffff; padding: 20px; border-left: 4px solid #000000; margin-bottom: 20px; border-radius: 4px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);">
                     <p style="color: #333333; font-size: 0.95em; margin: 0; line-height: 1.6;">
-                        <strong style="color: #000000;">Note:</strong> CO-99 is synthetically generated test data with deliberate discrepancies (Foreman +25%, Dump Truck +33%, Granular +15.6%, plus NEW items) to validate the pipeline's variance detection capabilities. Real-world DWR pairs (CO-21, CO-56) demonstrate expected MATCH results from actual MTO project data.
+                        <strong style="color: #000000;">Note:</strong> These tables are the deterministic output of <code>demo/generate_mock_dwr.py</code> and <code>demo/reconcile.py</code>. CO-99 is synthetic and contains deliberate discrepancies: Foreman 8.00 vs 10.00 man-hours (+25.0% FLAG), dump truck 6.00 vs 8.00 hours (+33.3% FLAG), granular 45.00 vs 52.00 tonnes (+15.6% FLAG), plus NEW Flagperson and pickup items. CO-21 and CO-56 are anonymized matching pairs and return MATCH on every line.
                     </p>
                 </div>
                 
+                <div class="table-scroll">
                 <table id="table-co99">
                     <thead>
                         <tr>
@@ -736,48 +769,64 @@
                             <td><span class="status-badge status-flag">FLAG</span></td>
                             <td>Labour</td>
                             <td>Foreman</td>
-                            <td>2.00 hrs</td>
-                            <td>2.00 hrs</td>
-                            <td>0.0%</td>
+                            <td>8.00 man-hours</td>
+                            <td>10.00 man-hours</td>
+                            <td>+25.0%</td>
                         </tr>
                         <tr>
-                            <td><span class="status-badge status-flag">FLAG</span></td>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Skilled Labourer (Grademan)</td>
+                            <td>24.00 man-hours</td>
+                            <td>24.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Operator (Excavator)</td>
+                            <td>8.00 man-hours</td>
+                            <td>8.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-new">NEW</span></td>
                             <td>Labour</td>
                             <td>Flagperson</td>
                             <td>—</td>
-                            <td>8.00 hrs</td>
+                            <td>8.00 man-hours</td>
                             <td>NEW</td>
                         </tr>
                         <tr>
                             <td><span class="status-badge status-match">MATCH</span></td>
                             <td>Equipment</td>
-                            <td>CAT 320 Excavator</td>
-                            <td>8.00 hrs</td>
-                            <td>8.00 hrs</td>
-                            <td>0.0%</td>
+                            <td>CAT 320 EXCAVATOR</td>
+                            <td>8.00 hours</td>
+                            <td>8.00 hours</td>
+                            <td>+0.0%</td>
                         </tr>
                         <tr>
                             <td><span class="status-badge status-flag">FLAG</span></td>
                             <td>Equipment</td>
-                            <td>INTL Tandem Dump</td>
-                            <td>6.00 hrs</td>
-                            <td>8.00 hrs</td>
+                            <td>INTL TANDEM DUMP</td>
+                            <td>6.00 hours</td>
+                            <td>8.00 hours</td>
                             <td>+33.3%</td>
                         </tr>
                         <tr>
                             <td><span class="status-badge status-new">NEW</span></td>
                             <td>Equipment</td>
-                            <td>Chev Pickup</td>
+                            <td>CHEV PICKUP</td>
                             <td>—</td>
-                            <td>8.00 hrs</td>
+                            <td>8.00 hours</td>
                             <td>NEW</td>
                         </tr>
                         <tr>
                             <td><span class="status-badge status-flag">FLAG</span></td>
                             <td>Material</td>
-                            <td>Granular B Type II</td>
-                            <td>45.00 t</td>
-                            <td>52.00 t</td>
+                            <td>Granular - Granular B Type II</td>
+                            <td>45.00 tonne</td>
+                            <td>52.00 tonne</td>
                             <td>+15.6%</td>
                         </tr>
                     </tbody>
@@ -799,17 +848,57 @@
                             <td><span class="status-badge status-match">MATCH</span></td>
                             <td>Labour</td>
                             <td>Foreman</td>
-                            <td>2.00 hrs</td>
-                            <td>2.00 hrs</td>
-                            <td>0.0%</td>
+                            <td>2.00 man-hours</td>
+                            <td>2.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Skilled Labourer (Grademan)</td>
+                            <td>4.00 man-hours</td>
+                            <td>4.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Driver / Teamster</td>
+                            <td>4.00 man-hours</td>
+                            <td>4.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Operator (Backhoe)</td>
+                            <td>2.00 man-hours</td>
+                            <td>2.00 man-hours</td>
+                            <td>+0.0%</td>
                         </tr>
                         <tr>
                             <td><span class="status-badge status-match">MATCH</span></td>
                             <td>Equipment</td>
-                            <td>10 CAT 420 Backhoe</td>
-                            <td>2.00 hrs</td>
-                            <td>2.00 hrs</td>
-                            <td>0.0%</td>
+                            <td>10 CAT 420 BACKHOE</td>
+                            <td>2.00 hours</td>
+                            <td>2.00 hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Equipment</td>
+                            <td>94 INTL 4900 TANDEM CRASH</td>
+                            <td>4.00 hours</td>
+                            <td>4.00 hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Equipment</td>
+                            <td>15 CHEV 2500 4X2</td>
+                            <td>2.00 hours</td>
+                            <td>2.00 hours</td>
+                            <td>+0.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -830,133 +919,108 @@
                             <td><span class="status-badge status-match">MATCH</span></td>
                             <td>Labour</td>
                             <td>Foreman</td>
-                            <td>4.00 hrs</td>
-                            <td>4.00 hrs</td>
-                            <td>0.0%</td>
+                            <td>4.00 man-hours</td>
+                            <td>4.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Skilled Labourer (Grademan)</td>
+                            <td>8.00 man-hours</td>
+                            <td>8.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Labour</td>
+                            <td>Driver / Teamster</td>
+                            <td>4.00 man-hours</td>
+                            <td>4.00 man-hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Equipment</td>
+                            <td>94 INTL 4900 TANDEM CRASH</td>
+                            <td>4.00 hours</td>
+                            <td>4.00 hours</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Equipment</td>
+                            <td>12 CHEV 2500HD</td>
+                            <td>4.00 hours</td>
+                            <td>4.00 hours</td>
+                            <td>+0.0%</td>
                         </tr>
                         <tr>
                             <td><span class="status-badge status-match">MATCH</span></td>
                             <td>Material</td>
-                            <td>T-Bars for Fence</td>
+                            <td>Performance Requirement - Highway Fence - Page Wire Field Fence</td>
+                            <td>1.00 EA</td>
+                            <td>1.00 EA</td>
+                            <td>+0.0%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-match">MATCH</span></td>
+                            <td>Material</td>
+                            <td>Performance Requirement - Highway Fence - T-Bars for Fence</td>
                             <td>20.00 EA</td>
                             <td>20.00 EA</td>
-                            <td>0.0%</td>
+                            <td>+0.0%</td>
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </section>
     
     
+    <!-- REPO GUIDE -->
+    <section id="repo">
+        <div class="container">
+            <div class="section-title">Repo Guide</div>
+            <div class="repo-grid">
+                <a class="repo-card" href="https://github.com/Nami3777/contract_admin_AI/tree/main/api">
+                    <h3>api/</h3>
+                    <p>FastAPI app for PDF ingestion, Claude extraction, and deterministic reconciliation.</p>
+                </a>
+                <a class="repo-card" href="https://github.com/Nami3777/contract_admin_AI/tree/main/demo">
+                    <h3>demo/</h3>
+                    <p>Standalone mock DWR generator, reconciliation script, and pipeline tests. No API key required.</p>
+                </a>
+                <a class="repo-card" href="https://github.com/Nami3777/contract_admin_AI/tree/main/docs">
+                    <h3>docs/</h3>
+                    <p>Eval plan, security notes, solution design, user research, and governance notes.</p>
+                </a>
+                <a class="repo-card" href="https://github.com/Nami3777/contract_admin_AI/tree/main/config">
+                    <h3>config/</h3>
+                    <p>requirements.txt, environment example, and process file for local API setup.</p>
+                </a>
+                <a class="repo-card" href="https://github.com/Nami3777/contract_admin_AI">
+                    <h3>README</h3>
+                    <p>Problem framing, architecture, setup commands, and current limitations.</p>
+                </a>
+                <a class="repo-card" href="https://github.com/Nami3777/contract_admin_AI/tree/main/ops_trace_proof_bundle">
+                    <h3>OpsTrace bundle</h3>
+                    <p>Static operations-traceability dashboard, fixture data, and validation script.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer style="padding: 40px; text-align: center; border-top: 1px solid #2a2a2a;">
-        <p style="color: #666666; font-size: 0.9em; margin-bottom: 8px;">MTO Contract 2020-4091 — Automated DWR Reconciliation Portfolio</p>
-        <p style="color: #666666; font-size: 0.9em;">Built with Python, FastAPI, Pydantic V2, Claude AI, and PyMuPDF</p>
-        <p style="color: #555555; font-size: 0.8em; margin-top: 20px;">© 2025 Contract Administration Portfolio. All test data anonymized or synthetically generated.</p>
+        <p style="color: #666666; font-size: 0.9em; margin-bottom: 8px;">Contract Admin AI — DWR reconciliation portfolio</p>
+        <p style="color: #666666; font-size: 0.9em;">Built with Python, FastAPI, Pydantic V2, Claude Haiku, and PyMuPDF</p>
+        <p style="color: #555555; font-size: 0.8em; margin-top: 20px;">© 2026 Nami Kim. All test data anonymized or synthetically generated.</p>
     </footer>
     
     <script>
-        // ---- Live Demo Logic ----
-        const files = { ca: null, con: null };
-
-        function handleFile(key, input) {
-            const file = input.files[0];
-            if (!file) return;
-            files[key] = file;
-            const zone = document.getElementById(`zone-${key}`);
-            const label = document.getElementById(`filename-${key}`);
-            zone.classList.add('has-file');
-            label.textContent = file.name;
-            updateAnalyzeBtn();
-        }
-
-        function updateAnalyzeBtn() {
-            document.getElementById('analyze-btn').disabled = !(files.ca && files.con);
-        }
-
-        // Drag-and-drop support
-        ['ca', 'con'].forEach(key => {
-            const zone = document.getElementById(`zone-${key}`);
-            zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-            zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-            zone.addEventListener('drop', e => {
-                e.preventDefault();
-                zone.classList.remove('dragover');
-                const file = e.dataTransfer.files[0];
-                if (file && file.name.endsWith('.pdf')) {
-                    files[key] = file;
-                    zone.classList.add('has-file');
-                    document.getElementById(`filename-${key}`).textContent = file.name;
-                    updateAnalyzeBtn();
-                }
-            });
-        });
-
-        async function runAnalysis() {
-            const btn = document.getElementById('analyze-btn');
-            const statusEl = document.getElementById('demo-status');
-            const resultsEl = document.getElementById('demo-results');
-
-            btn.disabled = true;
-            btn.textContent = 'Analyzing…';
-            resultsEl.classList.remove('visible');
-            statusEl.className = 'demo-status loading';
-            statusEl.textContent = 'Extracting data with Claude AI… (10–20 seconds)';
-
-            const form = new FormData();
-            form.append('ca_pdf', files.ca);
-            form.append('contractor_pdf', files.con);
-
-            try {
-                const res = await fetch('/api/reconcile', { method: 'POST', body: form });
-                if (!res.ok) {
-                    const err = await res.json();
-                    throw new Error(err.detail || `HTTP ${res.status}`);
-                }
-                const data = await res.json();
-                renderResults(data);
-                statusEl.className = 'demo-status';
-            } catch (err) {
-                statusEl.className = 'demo-status error';
-                statusEl.textContent = `Error: ${err.message}`;
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Analyze Reports';
-            }
-        }
-
-        function renderResults(data) {
-            const s = data.summary;
-            document.getElementById('result-summary').innerHTML = `
-                <div class="result-chip chip-match">✅ ${s.matches} Matches</div>
-                <div class="result-chip chip-flag">🔴 ${s.flags} Flags</div>
-                <div class="result-chip chip-new">🆕 ${s.new} New</div>
-                <div class="result-chip chip-miss">❓ ${s.missing} Missing</div>
-                <div class="result-chip chip-time">⏱ ${data.processing_time_seconds}s</div>
-            `;
-
-            const statusClass = { MATCH: 'status-match', FLAG: 'status-flag', NEW: 'status-new', MISSING: 'status-match' };
-            const tbody = document.getElementById('result-tbody');
-            tbody.innerHTML = data.items.map(item => `
-                <tr>
-                    <td><span class="status-badge ${statusClass[item.status] || ''}">${item.status}</span></td>
-                    <td>${item.category}</td>
-                    <td>${item.description}</td>
-                    <td>${item.ca_value != null ? item.ca_value.toFixed(2) + ' ' + item.unit : '—'}</td>
-                    <td>${item.contractor_value != null ? item.contractor_value.toFixed(2) + ' ' + item.unit : '—'}</td>
-                    <td>${item.variance_pct != null ? item.variance_pct.toFixed(1) + '%' : '—'}</td>
-                    <td style="font-size:0.85em;color:#666">${item.notes || ''}</td>
-                </tr>
-            `).join('');
-
-            document.getElementById('demo-results').classList.add('visible');
-            document.getElementById('demo-results').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // ---- Mermaid initialization ----
-        // Initialize Mermaid with Light Theme
-        mermaid.initialize({ 
+        mermaid.initialize({
             startOnLoad: true,
             theme: 'default',
             themeVariables: {
@@ -975,28 +1039,18 @@
                 curve: 'basis'
             }
         });
-        
-        // Tab switching
-        function showTab(tabId) {
-            // Hide all tables
+
+        function showTab(tabId, button) {
             document.getElementById('table-co99').style.display = 'none';
             document.getElementById('table-co21').style.display = 'none';
             document.getElementById('table-co56').style.display = 'none';
-            
-            // Show/hide CO-99 note
+
             const co99Note = document.getElementById('co99-note');
-            if (tabId === 'co99') {
-                co99Note.style.display = 'block';
-            } else {
-                co99Note.style.display = 'none';
-            }
-            
-            // Show selected table
+            co99Note.style.display = tabId === 'co99' ? 'block' : 'none';
             document.getElementById('table-' + tabId).style.display = 'table';
-            
-            // Update button states
+
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            button.classList.add('active');
         }
     </script>
 </body>

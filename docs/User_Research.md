@@ -264,4 +264,5 @@ This is a high-value problem worth solving.
 
 The opportunity: Automate PDF extraction → save 80%+ of reconciliation time → free CAs to do strategic work.
 
-Next: [[SOLUTION_DESIGN.md]] - How we solve this problem
+Next: [Solution_Design.md](Solution_Design.md) — how the current prototype addresses this workflow.
+

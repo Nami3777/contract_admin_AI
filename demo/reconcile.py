@@ -470,13 +470,16 @@ def print_reconciliation_report(result: ReconciliationResult):
 # Main Entry Point
 # ============================================================
 
+DEMO_DIR = Path(__file__).resolve().parent
+
+
 def main():
     """Process all DWR pairs in markdown_output directory"""
-    output_dir = Path("markdown_output")
+    output_dir = DEMO_DIR / "markdown_output"
     
     if not output_dir.exists():
         print("❌ markdown_output/ directory not found")
-        print("💡 Run python generate_mock_dwr.py first")
+        print("💡 Run python demo/generate_mock_dwr.py first")
         return 1
     
     print("=" * 80)
@@ -509,14 +512,18 @@ def main():
     total_matches = sum(r.matches_count for r in all_results)
     total_new = sum(r.new_count for r in all_results)
     
+    total_missing = sum(r.missing_count for r in all_results)
+    review_count = total_flags + total_new + total_missing
+
     print(f"Total pairs processed: {len(all_results)}")
-    print(f"Total line items: {total_matches + total_flags + total_new}")
+    print(f"Total line items: {total_matches + total_flags + total_new + total_missing}")
     print(f"  ✅ Matches: {total_matches}")
     print(f"  🚨 Flags: {total_flags}")
     print(f"  🆕 New items: {total_new}")
+    print(f"  ❓ Missing items: {total_missing}")
     
-    if total_flags > 0:
-        print(f"\n⚠️  {total_flags} items require CA review")
+    if review_count > 0:
+        print(f"\n⚠️  {review_count} items require CA review")
     else:
         print("\n✅ All items reconciled within tolerance")
     

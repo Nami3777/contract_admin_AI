@@ -37,8 +37,8 @@ def _calc_variance(ca_val: float, con_val: float):
         return 0.0, "MATCH"
     if ca_val == 0:
         return 100.0, "FLAG"
-    pct = abs(con_val - ca_val) / ca_val * 100
-    return round(pct, 1), "FLAG" if pct > 5.0 else "MATCH"
+    pct = (con_val - ca_val) / ca_val * 100
+    return round(pct, 1), "FLAG" if abs(pct) > 5.0 else "MATCH"
 
 
 def _norm_labour(name: str) -> str:

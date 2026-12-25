@@ -4,13 +4,17 @@ FastAPI application — DWR Reconciliation API.
 Serves the static portfolio page and exposes POST /api/reconcile
 for live PDF-to-reconciliation processing.
 """
+import os
 import tempfile
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from .pipeline import run_pipeline
 
@@ -70,6 +74,12 @@ async def reconcile(
 
     _validate_pdf(ca_bytes, "ca_pdf")
     _validate_pdf(con_bytes, "contractor_pdf")
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise HTTPException(
+            status_code=503,
+            detail="ANTHROPIC_API_KEY is not set. Add it to the environment or a local .env file.",
+        )
 
     with tempfile.TemporaryDirectory() as tmpdir:
         ca_path = Path(tmpdir) / "ca.pdf"

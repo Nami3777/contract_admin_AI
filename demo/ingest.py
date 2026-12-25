@@ -1,9 +1,10 @@
-"""Quick PyMuPDF ingestion - bypasses Docling entirely"""
+"""Quick PyMuPDF ingestion for local DWR PDFs."""
 import fitz
 from pathlib import Path
 
-pdf_dir = Path(".")
-output_dir = Path("markdown_output")
+DEMO_DIR = Path(__file__).resolve().parent
+pdf_dir = DEMO_DIR
+output_dir = DEMO_DIR / "markdown_output"
 output_dir.mkdir(exist_ok=True)
 
 for pdf in sorted(pdf_dir.glob("*DWR*.pdf")):

@@ -367,8 +367,8 @@ def reconcile_dwrs(ca_report: DWRReport, contractor_report: DWRReport) -> List[d
             return 0.0, "MATCH"
         if ca_val == 0:
             return 100.0, "FLAG"
-        pct = abs(con_val - ca_val) / ca_val * 100
-        status = "FLAG" if pct > VARIANCE_THRESHOLD else "MATCH"
+        pct = (con_val - ca_val) / ca_val * 100
+        status = "FLAG" if abs(pct) > VARIANCE_THRESHOLD else "MATCH"
         return round(pct, 1), status
 
     def normalize_classification(name: str) -> str:
