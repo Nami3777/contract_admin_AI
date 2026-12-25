@@ -295,9 +295,12 @@ def generate_test_pair_with_discrepancy():
     return ca_md, con_md
 
 
+DEMO_DIR = Path(__file__).resolve().parent
+
+
 def main():
     """Generate all mock DWR files"""
-    output_dir = Path("markdown_output")
+    output_dir = DEMO_DIR / "markdown_output"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 70)

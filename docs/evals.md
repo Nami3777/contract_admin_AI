@@ -1,10 +1,23 @@
 # Eval Plan - Contract Admin AI
 
-This eval plan defines how to measure whether the Contract Admin AI system is reliable enough for contract-administrator review.
+This document is an **evaluation plan**. It defines how to measure whether Contract Admin AI is reliable enough for contract-administrator review.
+
+It is **not** a completed benchmark report. This repository does not currently publish a scored extraction-accuracy result such as 95%.
 
 Important distinction:
 
 > AI system evals measure extraction quality. Deterministic tests measure reconciliation correctness.
+
+## What is already tested
+
+The standalone demo path is covered by executable checks:
+
+- `python demo/test_pipeline.py`
+- `pytest`
+
+Those checks generate the mock DWR pairs, run deterministic reconciliation, and confirm fixture outcomes such as CO-99 Foreman +25%, dump truck +33.3%, granular +15.6%, and NEW items.
+
+They do **not** score Claude extraction quality on a labeled PDF set.
 
 ## Eval Goals
 
@@ -19,10 +32,10 @@ Important distinction:
 | Metric | What It Measures | Target / Interpretation |
 |---|---|---|
 | Schema validity rate | Percentage of AI outputs that validate against Pydantic schema | High schema validity means extraction output is machine-usable. |
-| Field extraction accuracy | Correct extraction of date, change order, labour, equipment, material, quantities, units | Core AI quality metric. |
+| Field extraction accuracy | Correct extraction of date, change order, labour, equipment, material, quantities, units | Core AI quality metric. Not yet published as a measured result. |
 | Missing field rate | Required fields absent from extraction | Higher rate means human review or parser fallback needed. |
 | Hallucinated field rate | AI returns values not present in source document | Critical trust/safety risk. |
-| Variance calculation correctness | Python/n8n logic applies +/-5% rule correctly | Must be deterministic and near 100% for test fixtures. |
+| Variance calculation correctness | Python logic applies the ±5% rule correctly | Must be deterministic and pass the fixture tests. |
 | Human-review trigger rate | Percentage of items routed to review | Helps measure how much work remains for humans. |
 | Latency per document pair | Time from upload to review-ready report | Product metric tied to workflow value. |
 | Processing failure rate | Failed PDF parsing, extraction, validation, or reconciliation | Operational reliability signal. |
@@ -63,6 +76,8 @@ Minimum fixture set:
 4. `new_contractor_item_pair`
 5. `date_mismatch_pair`
 6. `degraded_layout_pair`
+
+The current public fixtures cover clean matches (CO-21, CO-56) and a synthetic variance/NEW pair (CO-99).
 
 ## Why This Matters
 
