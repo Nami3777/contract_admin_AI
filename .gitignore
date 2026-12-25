@@ -48,7 +48,7 @@ workspace/_config/project.local.md
 *.pdf
 Change Order/
 
-# Original presentation folder (replaced by case_study/)
+# Original presentation folder
 presentation/
 
 # Input/output data directories

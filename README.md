@@ -87,7 +87,6 @@ python tools/validate_ops_trace.py
 |---|---|
 | This README | Problem, decisions, architecture, how to run |
 | [`ops_trace_proof_bundle/`](https://github.com/Nami3777/contract_admin_AI/tree/main/ops_trace_proof_bundle) | OpsTrace dashboard, screenshots, fixture data, deterministic validation, manufacturing/AIT transfer |
-| [`case_study/`](https://github.com/Nami3777/contract_admin_AI/tree/main/case_study) | PDF case study + screenshot |
 | [`api/`](https://github.com/Nami3777/contract_admin_AI/tree/main/api) | FastAPI app — ingestion, extraction, reconciliation |
 | [`demo/`](https://github.com/Nami3777/contract_admin_AI/tree/main/demo) | Standalone demo scripts, mock data generator, and pipeline tests |
 | [`frontend/`](https://github.com/Nami3777/contract_admin_AI/tree/main/frontend) | Portfolio page with demo video and fixture reconciliation tables |
@@ -226,10 +225,6 @@ contract_admin_AI/
 │   └── view_findings.py Optional SQLite viewer for the local prototype
 ├── frontend/
 │   └── index.html       Portfolio page, demo video, fixture tables
-├── case_study/
-│   ├── README.md
-│   ├── ContractAdminAIProductCaseStudy_2026-05-21.pdf
-│   └── contractAI_20260522.png
 ├── docs/
 │   ├── evals.md         Evaluation plan, not measured benchmark results
 │   ├── security_audit.md
